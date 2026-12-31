@@ -1,0 +1,163 @@
+<Window x:Class="Sektor.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Sektor0815 SC Launcher" Icon="Assets/Sektor.ico" Width="712" Height="600" MinWidth="635" MinHeight="570"
+ WindowStartupLocation="CenterScreen" Background="#090F18" Foreground="#F5F7FB" FontFamily="Segoe UI" FontSize="15" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Gold" Color="#FFBA65"/>
+  <SolidColorBrush x:Key="Muted" Color="#B9C5D5"/>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#172537"/><Setter Property="Foreground" Value="#EDF2F9"/>
+   <Setter Property="Padding" Value="17,10"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="BorderBrush" Value="#2C3B50"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Frame" CornerRadius="9" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#FFF2DC"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value=".75"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".47"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Gold}"/><Setter Property="BorderBrush" Value="#FFD190"/><Setter Property="Foreground" Value="#101923"/>
+  </Style>
+  <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="Padding" Value="7,5"/>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#D2DCE8"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="Panel" Background="#111D2D" BorderThickness="1" BorderBrush="#29394E" CornerRadius="9">
+     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+      <Border Width="15" Height="15" CornerRadius="10" BorderThickness="1.5" BorderBrush="#7990A6" Margin="0,1,10,0" x:Name="Circle"><Ellipse x:Name="Dot" Fill="#FFBA65" Width="7" Height="7" Visibility="Hidden"/></Border>
+      <ContentPresenter VerticalAlignment="Center"/>
+     </StackPanel>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Circle" Property="BorderBrush" Value="#FFBA65"/><Setter TargetName="Dot" Property="Visibility" Value="Visible"/><Setter Property="Foreground" Value="#FFCB89"/><Setter TargetName="Panel" Property="BorderBrush" Value="#E6AA61"/><Setter TargetName="Panel" Property="Background" Value="#30261F"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="#FAD6AB"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="White"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="LanguageOption" TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#DBE6F3"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="RadioButton">
+     <Border x:Name="Chip" CornerRadius="6" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="10,5">
+      <ContentPresenter HorizontalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chip" Property="Background" Value="#26394E"/></Trigger>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chip" Property="Background" Value="#FFBA65"/><Setter Property="Foreground" Value="#101923"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chip" Property="BorderBrush" Value="White"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#111D2D"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#344961"/><Setter Property="CaretBrush" Value="White"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="10,6"/><Setter Property="FontSize" Value="14"/>
+  </Style>
+ </Window.Resources>
+ <Grid x:Name="Layout" Background="#090F18">
+  <Grid.RowDefinitions><RowDefinition Height="*" MinHeight="130"/><RowDefinition Height="Auto"/><RowDefinition Height="363"/></Grid.RowDefinitions>
+  <Grid ClipToBounds="True">
+   <Grid.Background><ImageBrush ImageSource="Assets/orbit.png" Stretch="UniformToFill" AlignmentX="Right" AlignmentY="Center"/></Grid.Background>
+   <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#F2090F18" Offset="0"/><GradientStop Color="#9C09111F" Offset=".36"/><GradientStop Color="#00090F18" Offset=".72"/>
+   </LinearGradientBrush></Rectangle.Fill></Rectangle>
+   <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00090F18" Offset=".67"/><GradientStop Color="#090F18" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+   <StackPanel VerticalAlignment="Center" Margin="30,0,0,2" HorizontalAlignment="Left">
+    <StackPanel Orientation="Horizontal"><Image Width="36" Height="36" Source="Assets/mark.png" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <TextBlock Text="SEKTOR0815" FontWeight="Bold" FontSize="17" VerticalAlignment="Center" Foreground="{StaticResource Gold}" Margin="8,0,0,0"/>
+    </StackPanel>
+    <TextBlock Text="SC Launcher" FontWeight="SemiBold" FontSize="41" Margin="1,6,0,9"/>
+    <StackPanel Orientation="Horizontal" Margin="3,0,0,0">
+     <Border Background="#1B433F" CornerRadius="4" Padding="8,3"><StackPanel Orientation="Horizontal"><Ellipse Width="6" Height="6" Fill="#7EE3BD" Margin="0,0,6,0"/><TextBlock Text="STAR CITIZEN  ·  LIVE" FontSize="12" FontWeight="Bold" Foreground="#92EBCA"/></StackPanel></Border>
+     <TextBlock x:Name="BuildLabel" Margin="11,0,0,0" VerticalAlignment="Center" Foreground="#D2DCE8" FontSize="14"/>
+    </StackPanel>
+   </StackPanel>
+   <Border x:Name="LanguageBar" Background="#F20B1421" CornerRadius="9" Padding="3" BorderThickness="1" BorderBrush="#48566A"
+           HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,19,29,0" ToolTip="{DynamicResource Ui.ChooseUi}">
+    <StackPanel Orientation="Horizontal" AutomationProperties.Name="{DynamicResource Ui.ChooseUi}">
+     <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" Margin="9,0" VerticalAlignment="Center" FontSize="15"/>
+     <RadioButton x:Name="UiEn" GroupName="ui" Style="{StaticResource LanguageOption}" Tag="en" Content="EN" ToolTip="English" AutomationProperties.Name="English" Checked="ChangeUi"/>
+     <RadioButton x:Name="UiDe" GroupName="ui" Style="{StaticResource LanguageOption}" Tag="de" Content="DE" ToolTip="Deutsch" AutomationProperties.Name="Deutsch" Checked="ChangeUi"/>
+     <RadioButton x:Name="UiPl" GroupName="ui" Style="{StaticResource LanguageOption}" Tag="pl" Content="PL" ToolTip="Polski" AutomationProperties.Name="Polski" Checked="ChangeUi"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Border Grid.Row="1" x:Name="AppBanner" Visibility="Collapsed" Background="#122C32" BorderBrush="#285057" CornerRadius="10" BorderThickness="1" Padding="14,10" Margin="32,0,32,6">
+   <DockPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <Button x:Name="Later" Content="{DynamicResource Ui.Later}" Style="{StaticResource Quiet}" Margin="6,0"/>
+     <Button x:Name="InstallApp" Content="{DynamicResource Ui.UpdateNow}" Padding="13,8" Background="#20524E" Foreground="#A1F2D8" BorderBrush="#347069"/>
+    </StackPanel>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock x:Name="AppHeadline" FontWeight="SemiBold" Foreground="#97ECD4"/>
+     <TextBlock x:Name="AppDetail" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Muted}" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="2" x:Name="Home" Margin="32,8,32,24">
+   <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="70"/><RowDefinition Height="Auto" MinHeight="119"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <TextBlock Text="{DynamicResource Ui.GameLanguage}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   <Button x:Name="Paths" HorizontalAlignment="Right" Click="OpenPaths" Style="{StaticResource Quiet}" ToolTip="{DynamicResource Ui.PathsTip}">
+    <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="{DynamicResource Ui.Paths}"/></StackPanel>
+   </Button>
+   <UniformGrid x:Name="Choices" Columns="3" Grid.Row="1" Margin="0,10,0,8">
+    <RadioButton x:Name="German" Tag="de" Margin="0,0,6,0" Content="Deutsch" Checked="PickLanguage"/>
+    <RadioButton x:Name="Polish" Tag="pl" Margin="3,0,3,0" Content="Polski" Checked="PickLanguage"/>
+    <RadioButton x:Name="English" Tag="en" Margin="6,0,0,0" Content="{DynamicResource Ui.EnglishOriginal}" Checked="PickLanguage"/>
+   </UniformGrid>
+   <Border Grid.Row="2" Margin="0,10,0,8" Padding="17,9" Background="#101B2A" BorderBrush="#273446" BorderThickness="1" CornerRadius="11">
+    <DockPanel>
+     <Button x:Name="Update" DockPanel.Dock="Right" Click="UpdateClick" Visibility="Collapsed" VerticalAlignment="Center" Margin="9,0,0,0" Padding="13,9" Foreground="{StaticResource Gold}"/>
+     <TextBlock x:Name="StateIcon" DockPanel.Dock="Left" VerticalAlignment="Center" FontFamily="Segoe MDL2 Assets" FontSize="23" Margin="0,0,15,0"/>
+     <StackPanel VerticalAlignment="Center">
+      <TextBlock x:Name="Headline" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Detail" Foreground="{StaticResource Muted}" Margin="0,4,0,0" FontSize="14" TextWrapping="Wrap"/>
+      <CheckBox x:Name="Backup" Visibility="Collapsed" IsChecked="True" Margin="0,7,0,0" HorizontalAlignment="Left"
+                VerticalContentAlignment="Center" FontSize="14" Foreground="#EDF2F9" Cursor="Hand"
+                AutomationProperties.Name="{DynamicResource Ui.Backup}" Checked="BackupChanged" Unchecked="BackupChanged">
+       <TextBlock Text="{DynamicResource Ui.Backup}" TextWrapping="Wrap"/>
+      </CheckBox>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+   <DockPanel Grid.Row="3" Margin="0,12,0,0" LastChildFill="False">
+    <Button x:Name="Start" DockPanel.Dock="Right" Style="{StaticResource Primary}" VerticalAlignment="Center" Height="54" Padding="22,9" Click="StartClick" IsDefault="True">
+     <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="16" Text="&#xE768;" Margin="0,1,12,0" VerticalAlignment="Center"/><TextBlock Text="{DynamicResource Ui.Start}" FontSize="17"/></StackPanel>
+    </Button>
+    <Button x:Name="Refresh" VerticalAlignment="Center" Style="{StaticResource Quiet}" Click="RefreshClick">
+     <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock x:Name="RefreshLabel" Text="{DynamicResource Ui.Refresh}"/></StackPanel>
+    </Button>
+   </DockPanel>
+  </Grid>
+  <Grid Grid.Row="2" x:Name="Settings" Visibility="Collapsed" Margin="32,2,32,24">
+   <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="75"/><RowDefinition Height="75"/><RowDefinition Height="40"/><RowDefinition Height="45"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <TextBlock Text="{DynamicResource Ui.Paths}" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   <TextBlock x:Name="VersionText" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+   <StackPanel Grid.Row="1"><TextBlock Text="{DynamicResource Ui.LiveFolder}" Foreground="{StaticResource Muted}" Margin="0,3,0,6"/>
+    <DockPanel Height="40"><Button DockPanel.Dock="Right" Padding="13,3" Click="PickLive" Margin="10,0,0,0" Content="{DynamicResource Ui.ChooseFolder}"/><TextBox x:Name="LivePath"/></DockPanel>
+   </StackPanel>
+   <StackPanel Grid.Row="2"><TextBlock Text="RSI Launcher.exe" Foreground="{StaticResource Muted}" Margin="0,3,0,6"/>
+    <DockPanel Height="40"><Button DockPanel.Dock="Right" Padding="13,3" Click="PickRsi" Margin="10,0,0,0" Content="{DynamicResource Ui.ChooseFile}"/><TextBox x:Name="RsiPath"/></DockPanel>
+   </StackPanel>
+   <TextBlock Grid.Row="3" x:Name="StoreUpdates" Visibility="Collapsed" Text="{DynamicResource Ui.StoreUpdates}" Foreground="#92EBCA" VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap"/>
+   <CheckBox Grid.Row="3" x:Name="AutoUpdate" Content="{DynamicResource Ui.Automatic}" VerticalContentAlignment="Center" VerticalAlignment="Center" Foreground="#EDF2F9" FontSize="14" ToolTip="{DynamicResource Ui.AutomaticTip}"/>
+   <TextBlock Grid.Row="4" x:Name="PathMessage" VerticalAlignment="Center" Foreground="{StaticResource Muted}" TextWrapping="Wrap" FontSize="14"/>
+   <DockPanel Grid.Row="5" VerticalAlignment="Center" Height="46" LastChildFill="False">
+    <Button DockPanel.Dock="Right" Click="ApplyPaths" Content="{DynamicResource Ui.Save}" Style="{StaticResource Primary}"/>
+    <Button DockPanel.Dock="Right" Click="Back" Content="{DynamicResource Ui.Back}" Margin="0,0,9,0"/>
+    <Button Click="LocalExport" Content="{DynamicResource Ui.LocalCheck}" Style="{StaticResource Quiet}"/>
+   </DockPanel>
+  </Grid>
+ </Grid>
+</Window>

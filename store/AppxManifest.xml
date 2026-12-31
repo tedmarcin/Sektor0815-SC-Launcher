@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="TedMarcin.Sektor0815SCLauncher" Publisher="CN=AF5CE9AE-DB27-40AA-83B1-CE82570308DD" Version="__VERSION__" ProcessorArchitecture="x64"/>
+  <Properties>
+    <DisplayName>Sektor0815 SC Launcher</DisplayName>
+    <PublisherDisplayName>Ted Marcin</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0"/>
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US"/>
+    <Resource Language="de-DE"/>
+    <Resource Language="pl-PL"/>
+  </Resources>
+  <Applications>
+    <Application Id="Launcher" Executable="SektorLauncher.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Sektor0815 SC Launcher" Description="Sektor0815 SC Launcher"
+                          Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"
+                          BackgroundColor="#090F18"/>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust"/>
+  </Capabilities>
+</Package>
