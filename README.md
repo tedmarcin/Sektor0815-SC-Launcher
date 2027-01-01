@@ -2,9 +2,7 @@
 
 # Sektor0815 SC Launcher
 
-An unofficial Windows launcher from [Sektor 0815](https://sc.server0815.com/) for **Star Citizen LIVE**. Select German, Polish or the original English game text, check for translation updates and open the official RSI Launcher.
-
-![English interface with Polish game text selected](docs/launcher-en.png)
+A launcher from [Sektor 0815](https://sc.server0815.com/) for playing **Star Citizen LIVE in Polish**. Install or update the community translation, switch to the English original, and open the official RSI Launcher.
 
 ## Install the launcher
 
@@ -20,7 +18,7 @@ For a manual download, choose **Paths and updates → Check local export**, open
 
 ## First launch
 
-1. Choose **EN**, **DE** or **PL** in the top right. Sektor remembers the interface language separately from the game language. It initially follows the Windows display language and falls back to English.
+1. Use **PL** or **EN** at the top right to select the launcher interface.
 2. Check the detected LIVE folder and RSI Launcher under **Paths and updates**. You can paste a path or browse for it. LIVE must contain `Data.p4k`, `build_manifest.id` and `Bin64\StarCitizen.exe`.
 3. Close the game before changing its language. Select a language and click **Install** or **Update** if needed. Original English is built in. You can also use **Check local export** to select a trusted Sektor Translator `manifest.json`.
 4. Click **Open RSI Launcher**. Sektor updates `g_language` in `LIVE\user.cfg`, starts the official launcher and exits. Audio language and other settings are preserved. If the handoff fails, Sektor restores the previous configuration unless it has changed in the meantime.
